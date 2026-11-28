@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*$py.class
+ItemsAdder_Output_*/
+*_FIXED.zip
+generated_fixed.zip
+Report_*.html
+Report_*.txt
+.DS_Store
+Thumbs.db
