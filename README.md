@@ -14,19 +14,33 @@ Công cụ hỗ trợ chuyển đổi model `.bbmodel` (Blockbench) sang pack **
 
 ## Yêu cầu
 
-- **Windows** + **Python 3.10+** (khi cài Python nhớ tick *Add Python to PATH*).
-- Các thư viện (`Pillow`, `pyyaml`, `tqdm`) sẽ được tự động kiểm tra và cài đặt ở lần chạy đầu tiên qua `app/requirements.txt`.
+- **Windows** hoặc **Linux** + **Python 3.10+** (trên Windows nhớ tick *Add Python to PATH*).
+- Trên **Linux**, nếu dùng giao diện đồ họa (GUI) cần có `tkinter` (ví dụ Ubuntu/Debian: `sudo apt install python3-tk python3-venv`; Fedora: `sudo dnf install python3-tkinter`; Arch: `sudo pacman -S tk`). Nếu chạy trên server không có màn hình, công cụ tự chuyển sang chế độ CLI.
+- Các thư viện (`Pillow`, `pyyaml`, `tqdm`) sẽ được tự động kiểm tra và cài đặt ở lần chạy đầu tiên qua `app/requirements.txt` (trên Linux tự tạo `.venv` cục bộ để tương thích PEP 668).
 
 ## Cách sử dụng
 
-1. Mở trực tiếp **[ItemsAdderTool.bat](ItemsAdderTool.bat)** (hoặc kéo thả file `.bbmodel`, `.zip`, `.yml` vào `ItemsAdderTool.bat`).
-2. Chọn mục tương ứng ở thanh bên trái (**Tạo Pack**, **Kiểm tra lỗi**, **Auto-Fix ZIP**), điền thông tin và bấm nút thực thi.
-3. Copy toàn bộ thư mục bên trong `ItemsAdder_Output_<ten_item>/` vào `plugins/ItemsAdder/` trên server rồi chạy `/iareload` và `/iazip`.
+- **Windows**: Mở trực tiếp **[ItemsAdderTool.bat](ItemsAdderTool.bat)** (hoặc kéo thả file `.bbmodel`, `.zip`, `.yml` vào `ItemsAdderTool.bat`).
+- **Linux**: Chạy **[ItemsAdderTool.sh](ItemsAdderTool.sh)** từ terminal (hoặc cấp quyền chạy lần đầu nếu cần):
+  ```bash
+  chmod +x ItemsAdderTool.sh
+  ./ItemsAdderTool.sh
+  ```
+  Bạn cũng có thể truyền trực tiếp đường dẫn file hoặc chạy chế độ CLI:
+  ```bash
+  ./ItemsAdderTool.sh /duong/dan/model.bbmodel
+  ./ItemsAdderTool.sh --cli
+  ```
+
+Sau đó:
+1. Chọn mục tương ứng ở thanh bên trái (**Tạo Pack**, **Kiểm tra lỗi**, **Auto-Fix ZIP**), điền thông tin và bấm nút thực thi.
+2. Copy toàn bộ thư mục bên trong `ItemsAdder_Output_<ten_item>/` vào `plugins/ItemsAdder/` trên server rồi chạy `/iareload` và `/iazip`.
 
 ## Cấu trúc thư mục
 
 ```text
-├── ItemsAdderTool.bat   # File chạy chính (GUI, không hiện terminal trống)
+├── ItemsAdderTool.bat   # File chạy chính cho Windows (GUI, không hiện terminal trống)
+├── ItemsAdderTool.sh    # File chạy chính cho Linux (tự tạo .venv, hỗ trợ GUI/CLI)
 ├── README.md
 └── app/                 # Mã nguồn ứng dụng
     ├── ia_tool_gui.py

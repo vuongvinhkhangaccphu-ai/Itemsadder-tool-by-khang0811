@@ -8,3 +8,4 @@ Report_*.html
 Report_*.txt
 .DS_Store
 Thumbs.db
+.venv/
